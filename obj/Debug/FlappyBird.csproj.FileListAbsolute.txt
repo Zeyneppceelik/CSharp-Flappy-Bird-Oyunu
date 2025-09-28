@@ -1,0 +1,11 @@
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\obj\Debug\FluppyBird.exe.config
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\obj\Debug\FluppyBird.Form1.resources
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\obj\Debug\FluppyBird.exe
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\obj\Debug\FluppyBird.pdb
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\bin\Debug\FluppyBird.exe.config
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\bin\Debug\FluppyBird.exe
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\bin\Debug\FluppyBird.pdb
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\obj\Debug\FluppyBird.Properties.Resources.resources
+C:\Users\zehra\OneDrive\Masaüstü\FlappyBirdZeynep\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
