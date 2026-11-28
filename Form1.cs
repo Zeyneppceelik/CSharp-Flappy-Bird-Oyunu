@@ -1,104 +1,88 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace FluppyBird
 {
     public partial class Form1 : Form
     {
-        
-        int boruHizi = 8;
-        int skor = 0;
-        int yercekimi = 1;
-        int kusHizi = 0;
-        Random rastgele = new Random();
-        int boruBoslugu = 180;
+        private const int PipeGap = 180;
+
+        private readonly Random _random = new Random();
+        private readonly GameState _state = new GameState();
+        private Bird _bird;
+
         public Form1()
         {
             InitializeComponent();
         }
 
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            _bird = new Bird(flappyBird);
+            StartNewGame();
+        }
+
         private void gameTimer_Tick(object sender, EventArgs e)
         {
-            kusHizi += yercekimi;
-            flappyBird.Top += kusHizi;
+            _bird.Update();
 
-            boruAlt.Left -= boruHizi;
-            boruUst.Left -= boruHizi;
+            boruAlt.Left -= _state.PipeSpeed;
+            boruUst.Left -= _state.PipeSpeed;
 
-            skorLabel.Text = "Skor: " + skor;
-
-            if (boruAlt.Left < -170)
+            if (boruAlt.Right < 0)
             {
-                boruAlt.Left = 700;
-                boruUst.Left = 700;
-                skor++;
-
-                boruUst.Height = rastgele.Next(50, 300);
-                boruUst.Top = 0;
-                boruAlt.Top = boruUst.Height + boruBoslugu;
-                boruAlt.Height = zemin.Top - boruAlt.Top;
+                _state.AddPoint();
+                PlacePipe(ClientSize.Width);
             }
 
-            if (flappyBird.Bounds.IntersectsWith(boruAlt.Bounds) ||
-                flappyBird.Bounds.IntersectsWith(boruUst.Bounds) ||
-                flappyBird.Bounds.IntersectsWith(zemin.Bounds) ||
-                flappyBird.Top < -10) 
+            if (_bird.Bounds.IntersectsWith(boruAlt.Bounds) ||
+                _bird.Bounds.IntersectsWith(boruUst.Bounds) ||
+                _bird.Bounds.IntersectsWith(zemin.Bounds) ||
+                _bird.Top < -10)
             {
-                oyunuBitir();
+                EndGame();
             }
 
-            if (skor > 8)
-            {
-                boruHizi = 10;
-            }
+            skorLabel.Text = "Skor: " + _state.Score;
         }
 
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Space)
+            if (e.KeyCode == Keys.Space && !_state.IsGameOver)
             {
-                kusHizi = -12;
+                _bird.Flap();
             }
-            else if (e.KeyCode == Keys.R && !gameTimer.Enabled)
+            else if (e.KeyCode == Keys.R && _state.IsGameOver)
             {
-                oyunuYenidenBaslat();
+                StartNewGame();
             }
         }
-        private void oyunuBitir()
+
+        private void PlacePipe(int x)
+        {
+            boruUst.Left = x;
+            boruAlt.Left = x;
+
+            boruUst.Top = 0;
+            boruUst.Height = _random.Next(80, 300);
+            boruAlt.Top = boruUst.Height + PipeGap;
+            boruAlt.Height = zemin.Top - boruAlt.Top;
+        }
+
+        private void EndGame()
         {
             gameTimer.Stop();
-            skorLabel.Text += " - Oyun Bitti! Yeniden başlamak için 'R' tuşuna basın.";
+            _state.EndGame();
+            skorLabel.Text = "Skor: " + _state.Score + " - Oyun Bitti! Yeniden başlamak için 'R' tuşuna basın.";
         }
-        private void oyunuYenidenBaslat()
+
+        private void StartNewGame()
         {
-            flappyBird.Location = new Point(90, 250);
-            skor = 0;
-            boruHizi = 8;
-            kusHizi = 0;
+            _state.Reset();
+            _bird.Reset();
+            PlacePipe(ClientSize.Width);
             skorLabel.Text = "Skor: 0";
-
-            boruAlt.Left = 600;
-            boruUst.Left = 600;
-
-            boruUst.Height = rastgele.Next(100,250);
-            boruUst.Top = 0;
-
-            boruAlt.Top = boruUst.Height + boruBoslugu;
-            boruAlt.Height = zemin.Top - boruAlt.Top;
-
             gameTimer.Start();
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }
