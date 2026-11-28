@@ -72,4 +72,4 @@ Projenin amacı; zamanlayıcı (Timer) ile oyun döngüsü kurmayı, klavye olay
 ## Geliştirici
 
 - **Ad Soyad:** Zeynep Çelik
-- **Öğrenci No:** _ÖĞRENCİ NUMARASI_
+- **Öğrenci No:** 240541057
