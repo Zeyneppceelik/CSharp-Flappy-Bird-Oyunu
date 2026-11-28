@@ -32,12 +32,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.skorLabel = new System.Windows.Forms.Label();
             this.gameTimer = new System.Windows.Forms.Timer(this.components);
-            this.boruAlt = new System.Windows.Forms.PictureBox();
-            this.boruUst = new System.Windows.Forms.PictureBox();
             this.zemin = new System.Windows.Forms.PictureBox();
             this.flappyBird = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(this.boruAlt)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.boruUst)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.zemin)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.flappyBird)).BeginInit();
             this.SuspendLayout();
@@ -55,27 +51,9 @@
             // 
             // gameTimer
             // 
-            this.gameTimer.Enabled = true;
+            this.gameTimer.Enabled = false;
             this.gameTimer.Interval = 20;
             this.gameTimer.Tick += new System.EventHandler(this.gameTimer_Tick);
-            // 
-            // boruAlt
-            // 
-            this.boruAlt.BackColor = System.Drawing.Color.DarkOliveGreen;
-            this.boruAlt.Location = new System.Drawing.Point(450, 450);
-            this.boruAlt.Name = "boruAlt";
-            this.boruAlt.Size = new System.Drawing.Size(80, 250);
-            this.boruAlt.TabIndex = 3;
-            this.boruAlt.TabStop = false;
-            // 
-            // boruUst
-            // 
-            this.boruUst.BackColor = System.Drawing.Color.DarkOliveGreen;
-            this.boruUst.Location = new System.Drawing.Point(450, 0);
-            this.boruUst.Name = "boruUst";
-            this.boruUst.Size = new System.Drawing.Size(80, 250);
-            this.boruUst.TabIndex = 2;
-            this.boruUst.TabStop = false;
             // 
             // zemin
             // 
@@ -105,8 +83,6 @@
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
             this.ClientSize = new System.Drawing.Size(578, 644);
             this.Controls.Add(this.skorLabel);
-            this.Controls.Add(this.boruAlt);
-            this.Controls.Add(this.boruUst);
             this.Controls.Add(this.zemin);
             this.Controls.Add(this.flappyBird);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -115,8 +91,6 @@
             this.Text = "Flappy Bird Oyunu";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Form1_KeyDown);
-            ((System.ComponentModel.ISupportInitialize)(this.boruAlt)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.boruUst)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.zemin)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.flappyBird)).EndInit();
             this.ResumeLayout(false);
@@ -128,8 +102,6 @@
 
         private System.Windows.Forms.PictureBox flappyBird;
         private System.Windows.Forms.PictureBox zemin;
-        private System.Windows.Forms.PictureBox boruUst;
-        private System.Windows.Forms.PictureBox boruAlt;
         private System.Windows.Forms.Label skorLabel;
         private System.Windows.Forms.Timer gameTimer;
     }

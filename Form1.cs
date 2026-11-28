@@ -1,14 +1,19 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace FluppyBird
 {
     public partial class Form1 : Form
     {
-        private const int PipeGap = 180;
+        private const int PipeCount = 2;      // Ekrandaki engel sayısı (föy: en az 2)
+        private const int PipeGap = 170;      // Üst ve alt boru arasındaki boşluk
+        private const int PipeSpacing = 320;  // Ardışık iki boru arasındaki yatay mesafe
 
         private readonly Random _random = new Random();
         private readonly GameState _state = new GameState();
+        private readonly List<Pipe> _pipes = new List<Pipe>();
         private Bird _bird;
 
         public Form1()
@@ -19,6 +24,14 @@ namespace FluppyBird
         private void Form1_Load(object sender, EventArgs e)
         {
             _bird = new Bird(flappyBird);
+
+            for (int i = 0; i < PipeCount; i++)
+            {
+                var pipe = new Pipe(this, 0, PipeGap, zemin.Top, _random);
+                pipe.SendToBack();
+                _pipes.Add(pipe);
+            }
+
             StartNewGame();
         }
 
@@ -26,24 +39,31 @@ namespace FluppyBird
         {
             _bird.Update();
 
-            boruAlt.Left -= _state.PipeSpeed;
-            boruUst.Left -= _state.PipeSpeed;
-
-            if (boruAlt.Right < 0)
+            foreach (var pipe in _pipes)
             {
-                _state.AddPoint();
-                PlacePipe(ClientSize.Width);
+                pipe.Move(_state.PipeSpeed);
+
+                // Kuş boruyu geçtiyse puan ver (her boru için bir kez)
+                if (pipe.TryMarkPassed(_bird.Left))
+                    _state.AddPoint();
+
+                // Ekrandan çıkan boruyu en sağdaki borunun arkasına taşı
+                if (pipe.IsOffScreen)
+                    pipe.Reposition(_pipes.Max(p => p.X) + PipeSpacing);
             }
 
-            if (_bird.Bounds.IntersectsWith(boruAlt.Bounds) ||
-                _bird.Bounds.IntersectsWith(boruUst.Bounds) ||
-                _bird.Bounds.IntersectsWith(zemin.Bounds) ||
-                _bird.Top < -10)
-            {
+            if (HasCollision())
                 EndGame();
-            }
 
             skorLabel.Text = "Skor: " + _state.Score;
+        }
+
+        private bool HasCollision()
+        {
+            if (_bird.Bounds.IntersectsWith(zemin.Bounds) || _bird.Top < -10)
+                return true;
+
+            return _pipes.Any(p => p.CollidesWith(_bird.Bounds));
         }
 
         private void Form1_KeyDown(object sender, KeyEventArgs e)
@@ -58,17 +78,6 @@ namespace FluppyBird
             }
         }
 
-        private void PlacePipe(int x)
-        {
-            boruUst.Left = x;
-            boruAlt.Left = x;
-
-            boruUst.Top = 0;
-            boruUst.Height = _random.Next(80, 300);
-            boruAlt.Top = boruUst.Height + PipeGap;
-            boruAlt.Height = zemin.Top - boruAlt.Top;
-        }
-
         private void EndGame()
         {
             gameTimer.Stop();
@@ -80,7 +89,11 @@ namespace FluppyBird
         {
             _state.Reset();
             _bird.Reset();
-            PlacePipe(ClientSize.Width);
+
+            // Boruları ekranın sağından başlayarak eşit aralıklarla diz
+            for (int i = 0; i < _pipes.Count; i++)
+                _pipes[i].Reposition(ClientSize.Width + i * PipeSpacing);
+
             skorLabel.Text = "Skor: 0";
             gameTimer.Start();
         }
