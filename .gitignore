@@ -1,0 +1,14 @@
+# Visual Studio / derleme çıktıları
+.vs/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+packages/
+
+# Oyun çalışırken oluşan dosyalar
+highscore.txt
