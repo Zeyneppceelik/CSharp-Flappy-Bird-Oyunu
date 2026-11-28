@@ -1,48 +1,75 @@
-# C# Flappy Bird Oyunu
+# YMH219 - Flappy Bird Benzeri Masaüstü Oyunu
 
-Bu proje, C# programlama dili ve Windows Forms kütüphanesi kullanılarak geliştirilmiş klasik Flappy Bird oyununun basit bir versiyonudur.
+Bu proje, YMH 219 Nesne Tabanlı Programlama dersi kapsamında C# ve Windows Forms ile geliştirilmiş Flappy Bird benzeri bir masaüstü oyunudur. Kuş klavye ile zıplatılır, yer çekimi ile aşağı iner ve sağdan sola hareket eden borulara çarpmadan ilerlemeye çalışır.
 
-## 🎯 Projenin Amacı
+Projenin amacı; zamanlayıcı (Timer) ile oyun döngüsü kurmayı, klavye olaylarını işlemeyi, çarpışma kontrolünü ve oyun durumunun sınıflar ile yönetilmesini uygulamalı olarak göstermektir.
 
-Bu projenin temel amacı, oyun geliştirmenin temel prensiplerini uygulamalı olarak öğrenmektir. Proje aşağıdaki konulara odaklanmaktadır:
+## Kullanılan Teknolojiler
 
--   **Oyun Döngüsü:** `Timer` bileşeni ile sürekli bir oyun akışı oluşturma.
--   **Temel Fizik:** Yer çekimi ve zıplama mekaniği uygulama.
--   **Kullanıcı Girdisi:** Klavye olaylarını dinleyerek oyuncu kontrolü sağlama.
--   **Çarpışma Tespiti:** Oyun nesneleri arasındaki etkileşimleri kontrol etme.
--   **Durum Yönetimi:** Oyunun skorunu, hızını ve bitiş durumunu yönetme.
+- C#
+- .NET Framework 4.7.2
+- Windows Forms
+- Visual Studio 2022
+- Harici NuGet paketi kullanılmamıştır.
 
-## ✨ Özellikler
+## Kurulum ve Çalıştırma
 
--   Sade ve anlaşılır oyun arayüzü
--   Rastgele oluşturulan boru engelleri
--   Dinamik skor takibi
--   Çarpışma sonrası oyunu bitirme ve yeniden başlatma fonksiyonu
+1. Depoyu klonlayın:
+   ```sh
+   git clone https://github.com/Zeyneppceelik/YMH219-FlappyBird.git
+   ```
+2. `FlappyBird.sln` dosyasını Visual Studio 2022 ile açın.
+3. Üst menüden **Derle → Çözümü Derle** (Ctrl+Shift+B) seçin.
+4. **F5** ile oyunu başlatın.
 
-## 🚀 Kurulum ve Çalıştırma
+> .NET Framework 4.7.2 geliştirme paketi Visual Studio Installer'da ".NET masaüstü geliştirme" iş yükü ile birlikte gelir.
 
-Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları izleyin:
+## Kontroller
 
-1.  **Depoyu Klonlayın:**
-    ```sh
-    git clone https://github.com/Zeyneppceelik/CSharp-Flappy-Bird-Oyunu.git
-    ```
-2.  **Projeyi Açın:**
-    Klonlanan klasördeki `FlappyBirdOyunu.sln` dosyasına çift tıklayarak projeyi Visual Studio'da açın.
+| Tuş / Buton | İşlev |
+|---|---|
+| Boşluk (Space) veya Yukarı Ok | Oyunu başlatır ve kuşu zıplatır |
+| R | Oyun bittikten sonra yeniden başlatır |
+| Yeni Oyun butonu | Oyun bittikten sonra yeniden başlatır |
 
-3.  **Başlatın:**
-    Visual Studio'da `F5` tuşuna basın veya `Başlat` butonuna tıklayarak uygulamayı derleyin ve çalıştırın.
+## Temel Özellikler
 
-## ⌨️ Oyun Kontrolleri
+- Kuş klavye ile yukarı zıplar, yer çekimi etkisiyle aşağı iner.
+- Ekranda **iki boru çifti** sağdan sola hareket eder; ekrandan çıkan boru en sağdaki borunun arkasına taşınır ve boşluk yüksekliği rastgele belirlenir.
+- Kuş boruya, zemine veya ekranın üstüne çarptığında oyun durur ve **Game Over** ekranı gösterilir.
+- Her geçilen boru için skor 1 artar (aynı boru için iki kez puan verilmez).
+- Her 5 puanda **seviye** ve boru **hızı** artar.
+- **En yüksek skor** `highscore.txt` dosyasında saklanır; oyun yeniden açıldığında rekor korunur.
+- Oyun açıldığında ve her yeni oyunda, oyuncu ilk tuşa basana kadar bekleme ekranı gösterilir.
+- Skor, seviye, hız ve rekor bilgileri ekranda sürekli gösterilir.
 
--   **Boşluk (Space):** Kuşu zıplatır.
--   **R:** Oyun bittikten sonra yeniden başlatır.
+## Sınıf Yapısı
 
-## 💡 Gelecek Geliştirmeler
+| Sınıf | Sorumluluğu |
+|---|---|
+| `Bird` | Kuşun dikey hızı, yer çekimi, zıplama (`Flap`) ve başlangıç konumuna dönme (`Reset`) |
+| `Pipe` | Üst ve alt boruyu oluşturma, hareket (`Move`), yeniden konumlama (`Reposition`), çarpışma (`CollidesWith`) ve geçildi kontrolü (`TryMarkPassed`) |
+| `GameState` | Skor, seviye, hız, rekor ve oyun bitti durumu |
+| `HighScoreStore` | Rekoru dosyadan okuma / dosyaya yazma (hata durumunda uygulama çökmez) |
+| `Form1` | Arayüz, Timer ile oyun döngüsü, klavye ve buton olayları |
 
-Proje aşağıdaki özelliklerle daha da geliştirilebilir:
+## Ekran Görüntüleri
 
--   [ ] Görsel varlıkların (sprite'lar) ve ses efektlerinin eklenmesi.
--   [ ] En yüksek skoru kaydeden bir sistem.
--   [ ] Bir başlangıç menüsü ve duraklatma özelliği.
--   [ ] Artan zorluk seviyeleri.
+**Başlangıç ekranı**
+
+![Başlangıç ekranı](screenshots/baslangic.png)
+
+**Game Over ekranı**
+
+![Game Over ekranı](screenshots/game-over.png)
+
+## Bilinen Sınırlamalar / Geliştirme Notları
+
+- Oyun nesneleri PictureBox kontrolleri ile çizildiği için şeffaf etiketler boruların üzerinde form arka plan rengiyle görünür.
+- Ses efekti ve farklı zorluk seviyeleri henüz eklenmemiştir.
+- Proje ilk olarak 2025-2026 güz döneminde tek form içinde yazılmış, 2026-2027 döneminde föy gereksinimlerine göre sınıflara ayrılarak yeniden düzenlenmiştir.
+
+## Geliştirici
+
+- **Ad Soyad:** Zeynep Çelik
+- **Öğrenci No:** _ÖĞRENCİ NUMARASI_
