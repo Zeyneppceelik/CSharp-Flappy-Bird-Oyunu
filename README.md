@@ -59,7 +59,7 @@ Projenin amacı; zamanlayıcı (Timer) ile oyun döngüsü kurmayı, klavye olay
 
 ![Başlangıç ekranı](screenshots/baslangic.png)
 
-**Game Over ekranı**
+**Oyun sonu: skor, seviye/hız artışı ve kayıtlı rekor**
 
 ![Game Over ekranı](screenshots/game-over.png)
 
