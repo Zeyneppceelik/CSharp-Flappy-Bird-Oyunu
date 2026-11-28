@@ -31,6 +31,9 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.skorLabel = new System.Windows.Forms.Label();
+            this.bilgiLabel = new System.Windows.Forms.Label();
+            this.gameOverLabel = new System.Windows.Forms.Label();
+            this.btnYeniOyun = new System.Windows.Forms.Button();
             this.gameTimer = new System.Windows.Forms.Timer(this.components);
             this.zemin = new System.Windows.Forms.PictureBox();
             this.flappyBird = new System.Windows.Forms.PictureBox();
@@ -48,6 +51,43 @@
             this.skorLabel.Size = new System.Drawing.Size(125, 37);
             this.skorLabel.TabIndex = 4;
             this.skorLabel.Text = "Skor: 0";
+            //
+            // bilgiLabel
+            //
+            this.bilgiLabel.AutoSize = true;
+            this.bilgiLabel.BackColor = System.Drawing.Color.Transparent;
+            this.bilgiLabel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.bilgiLabel.Location = new System.Drawing.Point(14, 50);
+            this.bilgiLabel.Name = "bilgiLabel";
+            this.bilgiLabel.TabIndex = 5;
+            this.bilgiLabel.Text = "Seviye: 1  |  Hız: 6  |  Rekor: 0";
+            //
+            // gameOverLabel
+            //
+            this.gameOverLabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(250)))), ((int)(((byte)(240)))));
+            this.gameOverLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.gameOverLabel.Font = new System.Drawing.Font("Arial", 13F, System.Drawing.FontStyle.Bold);
+            this.gameOverLabel.ForeColor = System.Drawing.Color.DarkRed;
+            this.gameOverLabel.Location = new System.Drawing.Point(79, 320);
+            this.gameOverLabel.Name = "gameOverLabel";
+            this.gameOverLabel.Size = new System.Drawing.Size(420, 175);
+            this.gameOverLabel.TabIndex = 6;
+            this.gameOverLabel.Text = "GAME OVER";
+            this.gameOverLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.gameOverLabel.Visible = false;
+            //
+            // btnYeniOyun
+            //
+            this.btnYeniOyun.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold);
+            this.btnYeniOyun.Location = new System.Drawing.Point(214, 510);
+            this.btnYeniOyun.Name = "btnYeniOyun";
+            this.btnYeniOyun.Size = new System.Drawing.Size(150, 45);
+            this.btnYeniOyun.TabIndex = 7;
+            this.btnYeniOyun.TabStop = false;
+            this.btnYeniOyun.Text = "Yeni Oyun";
+            this.btnYeniOyun.UseVisualStyleBackColor = true;
+            this.btnYeniOyun.Visible = false;
+            this.btnYeniOyun.Click += new System.EventHandler(this.btnYeniOyun_Click);
             // 
             // gameTimer
             // 
@@ -82,10 +122,14 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
             this.ClientSize = new System.Drawing.Size(578, 644);
+            this.Controls.Add(this.btnYeniOyun);
+            this.Controls.Add(this.gameOverLabel);
+            this.Controls.Add(this.bilgiLabel);
             this.Controls.Add(this.skorLabel);
             this.Controls.Add(this.zemin);
             this.Controls.Add(this.flappyBird);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.KeyPreview = true;
             this.MaximizeBox = false;
             this.Name = "Form1";
             this.Text = "Flappy Bird Oyunu";
@@ -103,6 +147,9 @@
         private System.Windows.Forms.PictureBox flappyBird;
         private System.Windows.Forms.PictureBox zemin;
         private System.Windows.Forms.Label skorLabel;
+        private System.Windows.Forms.Label bilgiLabel;
+        private System.Windows.Forms.Label gameOverLabel;
+        private System.Windows.Forms.Button btnYeniOyun;
         private System.Windows.Forms.Timer gameTimer;
     }
 }

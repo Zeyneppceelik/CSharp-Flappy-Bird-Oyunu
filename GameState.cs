@@ -1,3 +1,5 @@
+using System;
+
 namespace FluppyBird
 {
     /// <summary>
@@ -20,8 +22,15 @@ namespace FluppyBird
         public int Level { get; private set; }
         public bool IsGameOver { get; private set; }
 
-        public GameState()
+        /// <summary>Şimdiye kadarki en yüksek skor (dosyadan yüklenir).</summary>
+        public int HighScore { get; private set; }
+
+        /// <summary>Bu oyunda rekor kırıldı mı?</summary>
+        public bool IsNewRecord { get; private set; }
+
+        public GameState(int highScore = 0)
         {
+            HighScore = Math.Max(0, highScore);
             Reset();
         }
 
@@ -32,6 +41,7 @@ namespace FluppyBird
             PipeSpeed = StartSpeed;
             Level = 1;
             IsGameOver = false;
+            IsNewRecord = false;
         }
 
         /// <summary>Skoru bir artırır; her PointsPerLevel puanda seviye ve hız artar.</summary>
@@ -41,6 +51,12 @@ namespace FluppyBird
                 return;
 
             Score++;
+
+            if (Score > HighScore)
+            {
+                HighScore = Score;
+                IsNewRecord = true;
+            }
 
             if (Score % PointsPerLevel == 0 && PipeSpeed < MaxSpeed)
             {

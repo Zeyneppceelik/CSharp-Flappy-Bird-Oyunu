@@ -12,9 +12,11 @@ namespace FluppyBird
         private const int PipeSpacing = 320;  // Ardışık iki boru arasındaki yatay mesafe
 
         private readonly Random _random = new Random();
-        private readonly GameState _state = new GameState();
         private readonly List<Pipe> _pipes = new List<Pipe>();
+        private readonly HighScoreStore _highScoreStore = new HighScoreStore();
+        private GameState _state;
         private Bird _bird;
+        private bool _waitingForStart; // Yeni oyun hazır, oyuncunun ilk tuşu bekleniyor
 
         public Form1()
         {
@@ -23,6 +25,7 @@ namespace FluppyBird
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            _state = new GameState(_highScoreStore.Load());
             _bird = new Bird(flappyBird);
 
             for (int i = 0; i < PipeCount; i++)
@@ -34,6 +37,8 @@ namespace FluppyBird
 
             StartNewGame();
         }
+
+        // ---------------- Oyun döngüsü ----------------
 
         private void gameTimer_Tick(object sender, EventArgs e)
         {
@@ -55,7 +60,7 @@ namespace FluppyBird
             if (HasCollision())
                 EndGame();
 
-            skorLabel.Text = "Skor: " + _state.Score;
+            UpdateHud();
         }
 
         private bool HasCollision()
@@ -66,11 +71,20 @@ namespace FluppyBird
             return _pipes.Any(p => p.CollidesWith(_bird.Bounds));
         }
 
+        // ---------------- Kullanıcı girişi ----------------
+
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Space && !_state.IsGameOver)
+            if (e.KeyCode == Keys.Space || e.KeyCode == Keys.Up)
             {
-                _bird.Flap();
+                if (_waitingForStart)
+                    BeginPlaying();
+
+                if (!_state.IsGameOver)
+                    _bird.Flap();
+
+                // Boşluk tuşunun odaktaki butona "tıklama" olarak gitmesini engelle
+                e.SuppressKeyPress = true;
             }
             else if (e.KeyCode == Keys.R && _state.IsGameOver)
             {
@@ -78,15 +92,17 @@ namespace FluppyBird
             }
         }
 
-        private void EndGame()
+        private void btnYeniOyun_Click(object sender, EventArgs e)
         {
-            gameTimer.Stop();
-            _state.EndGame();
-            skorLabel.Text = "Skor: " + _state.Score + " - Oyun Bitti! Yeniden başlamak için 'R' tuşuna basın.";
+            StartNewGame();
         }
 
+        // ---------------- Oyun durumu ----------------
+
+        /// <summary>Oyunu başlangıç durumuna getirir ve oyuncunun ilk tuşunu bekler.</summary>
         private void StartNewGame()
         {
+            gameTimer.Stop();
             _state.Reset();
             _bird.Reset();
 
@@ -94,8 +110,55 @@ namespace FluppyBird
             for (int i = 0; i < _pipes.Count; i++)
                 _pipes[i].Reposition(ClientSize.Width + i * PipeSpacing);
 
-            skorLabel.Text = "Skor: 0";
+            btnYeniOyun.Visible = false;
+            ShowMessage("HAZIR MISIN?\n\nBaşlamak ve zıplamak için\nBoşluk (Space) veya Yukarı Ok");
+            UpdateHud();
+
+            ActiveControl = null; // Klavye odağını forma geri ver
+            _waitingForStart = true;
+        }
+
+        /// <summary>İlk tuşa basıldığında oyun döngüsünü başlatır.</summary>
+        private void BeginPlaying()
+        {
+            _waitingForStart = false;
+            gameOverLabel.Visible = false;
             gameTimer.Start();
+        }
+
+        private void ShowMessage(string text)
+        {
+            gameOverLabel.Text = text;
+            gameOverLabel.Visible = true;
+            gameOverLabel.BringToFront();
+        }
+
+        private void EndGame()
+        {
+            gameTimer.Stop();
+            _state.EndGame();
+
+            string message = "GAME OVER\nSkor: " + _state.Score + "   Rekor: " + _state.HighScore;
+
+            if (_state.IsNewRecord)
+            {
+                message += "\nYENİ REKOR!";
+                if (!_highScoreStore.Save(_state.HighScore))
+                    message += " (dosyaya kaydedilemedi)";
+            }
+
+            message += "\n\nTekrar oynamak için R tuşu\nveya Yeni Oyun butonu";
+
+            ShowMessage(message);
+            btnYeniOyun.Visible = true;
+            btnYeniOyun.BringToFront();
+        }
+
+        /// <summary>Skor ve durum yazılarını GameState'e göre günceller.</summary>
+        private void UpdateHud()
+        {
+            skorLabel.Text = "Skor: " + _state.Score;
+            bilgiLabel.Text = $"Seviye: {_state.Level}  |  Hız: {_state.PipeSpeed}  |  Rekor: {_state.HighScore}";
         }
     }
 }

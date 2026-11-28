@@ -54,6 +54,7 @@
     </Compile>
     <Compile Include="Bird.cs" />
     <Compile Include="GameState.cs" />
+    <Compile Include="HighScoreStore.cs" />
     <Compile Include="Pipe.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
